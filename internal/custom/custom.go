@@ -46,13 +46,7 @@ func (c *Custom) GetScripts() []string {
 }
 
 func (c *Custom) collectScripts() error {
-	dir, err := os.Open(root)
-	if err != nil {
-		return err
-	}
-	defer dir.Close()
-
-	files, err := dir.Readdir(-1)
+	files, err := os.ReadDir(root)
 	if err != nil {
 		return err
 	}
